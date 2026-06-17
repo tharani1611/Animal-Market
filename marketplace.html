@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | Browse Animals</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-bg);
+        }
+        
+        .marketplace-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 100px 0 50px;
+            margin-bottom: 50px;
+        }
+        
+        .search-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: -30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .filter-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .animal-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .animal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .animal-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .price-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .watchlist-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .watchlist-btn:hover, .watchlist-btn.active {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .category-btn {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .pagination {
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .page-item.active .page-link {
+            background: var(--primary-gradient);
+            border-color: transparent;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .sort-dropdown .dropdown-menu {
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-paw me-2"></i>AnimalMarket
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link active" href="marketplace.html">Marketplace</a>
+                <a class="nav-link" href="sell.html">Sell</a>
+                <a class="nav-link" href="profile.html">Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="marketplace-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Find Your Perfect Pet</h1>
+            <p class="lead mb-0">Browse through hundreds of animals looking for loving homes</p>
+        </div>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="container">
+        <div class="search-container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0" 
+                               id="searchInput" placeholder="Search animals by name, breed, or location...">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex gap-2 justify-content-end">
+                        <div class="dropdown sort-dropdown">
+                            <button class="btn btn-outline-primary dropdown-toggle" type="button" 
+                                    data-bs-toggle="dropdown">
+                                <i class="fas fa-sort me-2"></i> Sort By
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" data-sort="newest">Newest First</a></li>
+                                <li><a class="dropdown-item" href="#" data-sort="price-low">Price: Low to High</a></li>
+                                <li><a class="dropdown-item" href="#" data-sort="price-high">Price: High to Low</a></li>
+                                <li><a class="dropdown-item" href="#" data-sort="popular">Most Popular</a></li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary" onclick="applyFilters()">
+                            <i class="fas fa-filter me-2"></i> Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="category-filter mt-4">
+                <button class="category-btn active" data-category="all">All Animals</button>
+                <button class="category-btn" data-category="Dogs">
+                    <i class="fas fa-dog me-2"></i> Dogs
+                </button>
+                <button class="category-btn" data-category="Cats">
+                    <i class="fas fa-cat me-2"></i> Cats
+                </button>
+                <button class="category-btn" data-category="Birds">
+                    <i class="fas fa-dove me-2"></i> Birds
+                </button>
+                <button class="category-btn" data-category="Fish">
+                    <i class="fas fa-fish me-2"></i> Fish
+                </button>
+                <button class="category-btn" data-category="Small Pets">
+                    <i class="fas fa-paw me-2"></i> Small Pets
+                </button>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="filter-sidebar">
+                    <h6 class="mb-3"><i class="fas fa-sliders-h me-2"></i>Filters</h6>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Price Range (₹)</label>
+                        <div class="row">
+                            <div class="col-6">
+                                <input type="number" class="form-control" id="minPrice" placeholder="Min" min="0">
+                            </div>
+                            <div class="col-6">
+                                <input type="number" class="form-control" id="maxPrice" placeholder="Max" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Location</label>
+                        <input type="text" class="form-control" id="locationFilter" placeholder="City or State">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Age</label>
+                        <select class="form-select" id="ageFilter">
+                            <option value="">Any Age</option>
+                            <option value="puppy">Puppy/Kitten (0-1 year)</option>
+                            <option value="young">Young (1-3 years)</option>
+                            <option value="adult">Adult (3-7 years)</option>
+                            <option value="senior">Senior (7+ years)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Gender</label>
+                        <select class="form-select" id="genderFilter">
+                            <option value="">Any Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Health Status</label>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="vaccinated">
+                            <label class="form-check-label" for="vaccinated">Vaccinated</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="healthy">
+                            <label class="form-check-label" for="healthy">Healthy</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100" onclick="applyFilters()">
+                        <i class="fas fa-check me-2"></i> Apply Filters
+                    </button>
+                    <button class="btn btn-outline-secondary w-100 mt-2" onclick="resetFilters()">
+                        <i class="fas fa-redo me-2"></i> Reset All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Animals Grid -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 id="resultsCount">0 Animals Found</h5>
+                    <div class="d-flex align-items-center">
+                        <span class="text-muted me-3">Show:</span>
+                        <select class="form-select form-select-sm w-auto" id="itemsPerPage">
+                            <option value="12">12</option>
+                            <option value="24">24</option>
+                            <option value="48">48</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row g-4" id="animalsGrid">
+                    <!-- Animals will be loaded here -->
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination" id="pagination">
+                        <!-- Pagination will be generated here -->
+                    </ul>
+                </nav>
+                
+                <!-- No Results -->
+                <div id="noResults" class="no-results" style="display: none;">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h4>No animals found</h4>
+                    <p class="text-muted mb-4">Try adjusting your search filters or check back later</p>
+                    <button class="btn btn-primary" onclick="resetFilters()">
+                        <i class="fas fa-redo me-2"></i> Reset Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        class Marketplace {
+            constructor() {
+                this.animals = JSON.parse(localStorage.getItem('animals')) || [];
+                this.watchlist = JSON.parse(localStorage.getItem('watchlist')) || [];
+                this.filteredAnimals = [];
+                this.currentPage = 1;
+                this.itemsPerPage = 12;
+                this.filters = {
+                    category: 'all',
+                    search: '',
+                    minPrice: null,
+                    maxPrice: null,
+                    location: '',
+                    age: '',
+                    gender: '',
+                    vaccinated: false,
+                    healthy: false,
+                    sortBy: 'newest'
+                };
+                
+                this.initialize();
+            }
+            
+            async initialize() {
+                // Try to load fresh data from MongoDB API
+                try {
+                    const res = await fetch('/api/animals');
+                    const data = await res.json();
+                    if (data.success && Array.isArray(data.data)) {
+                        this.animals = data.data;
+                        // Sync to localStorage as cache
+                        localStorage.setItem('animals', JSON.stringify(this.animals));
+                    }
+                } catch (err) {
+                    console.warn('⚠️ Could not reach API, using localStorage cache:', err.message);
+                    this.animals = JSON.parse(localStorage.getItem('animals')) || [];
+                }
+                
+                this.loadAnimals();
+                this.setupEventListeners();
+            }
+            
+            loadAnimals() {
+                // Start with all available animals (not sold)
+                let filtered = this.animals.filter(animal => !animal.sold);
+                
+                // Apply category filter
+                if (this.filters.category !== 'all') {
+                    filtered = filtered.filter(animal => 
+                        animal.category === this.filters.category
+                    );
+                }
+                
+                // Apply search filter
+                if (this.filters.search) {
+                    const query = this.filters.search.toLowerCase();
+                    filtered = filtered.filter(animal =>
+                        animal.name.toLowerCase().includes(query) ||
+                        animal.breed.toLowerCase().includes(query) ||
+                        animal.description.toLowerCase().includes(query) ||
+                        animal.location.toLowerCase().includes(query)
+                    );
+                }
+                
+                // Apply price filters
+                if (this.filters.minPrice) {
+                    filtered = filtered.filter(animal => animal.price >= this.filters.minPrice);
+                }
+                if (this.filters.maxPrice) {
+                    filtered = filtered.filter(animal => animal.price <= this.filters.maxPrice);
+                }
+                
+                // Apply location filter
+                if (this.filters.location) {
+                    const location = this.filters.location.toLowerCase();
+                    filtered = filtered.filter(animal => 
+                        animal.location.toLowerCase().includes(location)
+                    );
+                }
+                
+                // Apply gender filter
+                if (this.filters.gender) {
+                    filtered = filtered.filter(animal => 
+                        animal.gender === this.filters.gender
+                    );
+                }
+                
+                // Apply health filters
+                if (this.filters.vaccinated) {
+                    filtered = filtered.filter(animal => 
+                        animal.vaccinationStatus === 'Fully Vaccinated'
+                    );
+                }
+                if (this.filters.healthy) {
+                    filtered = filtered.filter(animal => 
+                        animal.healthStatus === 'Excellent' || animal.healthStatus === 'Good'
+                    );
+                }
+                
+                // Apply age filter
+                if (this.filters.age) {
+                    filtered = filtered.filter(animal => {
+                        const age = animal.age.toLowerCase();
+                        switch(this.filters.age) {
+                            case 'puppy':
+                                return age.includes('month') || age.includes('week') || 
+                                       (parseInt(age) <= 1 && age.includes('year'));
+                            case 'young':
+                                const years = parseInt(age);
+                                return years > 1 && years <= 3;
+                            case 'adult':
+                                const adultYears = parseInt(age);
+                                return adultYears > 3 && adultYears <= 7;
+                            case 'senior':
+                                const seniorYears = parseInt(age);
+                                return seniorYears > 7;
+                            default:
+                                return true;
+                        }
+                    });
+                }
+                
+                // Apply sorting
+                filtered = this.sortAnimals(filtered, this.filters.sortBy);
+                
+                this.filteredAnimals = filtered;
+                this.renderAnimals();
+                this.updateResultsCount();
+                this.renderPagination();
+            }
+            
+            sortAnimals(animals, sortBy) {
+                switch(sortBy) {
+                    case 'price-low':
+                        return [...animals].sort((a, b) => a.price - b.price);
+                    case 'price-high':
+                        return [...animals].sort((a, b) => b.price - a.price);
+                    case 'popular':
+                        return [...animals].sort((a, b) => (b.views || 0) - (a.views || 0));
+                    case 'newest':
+                    default:
+                        return [...animals].sort((a, b) => new Date(b.date) - new Date(a.date));
+                }
+            }
+            
+            renderAnimals() {
+                const container = document.getElementById('animalsGrid');
+                const noResults = document.getElementById('noResults');
+                
+                if (this.filteredAnimals.length === 0) {
+                    container.innerHTML = '';
+                    noResults.style.display = 'block';
+                    return;
+                }
+                
+                noResults.style.display = 'none';
+                
+                // Calculate pagination
+                const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+                const endIndex = startIndex + this.itemsPerPage;
+                const animalsToShow = this.filteredAnimals.slice(startIndex, endIndex);
+                
+                let html = '';
+                animalsToShow.forEach(animal => {
+                    const isInWatchlist = this.watchlist.includes(animal.id);
+                    
+                    html += `
+                        <div class="col-lg-4 col-md-6">
+                            <div class="animal-card">
+                                <div class="position-relative">
+                                    <img src="${animal.image}" class="animal-image" alt="${animal.name}">
+                                    <button class="watchlist-btn ${isInWatchlist ? 'active' : ''}" 
+                                            onclick="marketplace.toggleWatchlist('${animal.id}')">
+                                        <i class="fas fa-heart"></i>
+                                    </button>
+                                    <div class="price-tag">₹${animal.price.toLocaleString()}</div>
+                                </div>
+                                <div class="p-3">
+                                    <span class="badge bg-primary mb-2">${animal.category}</span>
+                                    <h6 class="mb-1">${animal.name}</h6>
+                                    <p class="text-muted small mb-2">${animal.breed} • ${animal.age} • ${animal.gender}</p>
+                                    <p class="small mb-3">${animal.description.substring(0, 80)}...</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-muted small">
+                                            <i class="fas fa-map-marker-alt me-1"></i>${animal.location}
+                                        </span>
+                                        <button class="btn btn-sm btn-primary" 
+                                                onclick="marketplace.viewAnimal('${animal.id}')">
+                                            View Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            renderPagination() {
+                const totalPages = Math.ceil(this.filteredAnimals.length / this.itemsPerPage);
+                const container = document.getElementById('pagination');
+                
+                if (totalPages <= 1) {
+                    container.innerHTML = '';
+                    return;
+                }
+                
+                let html = '';
+                
+                // Previous button
+                html += `
+                    <li class="page-item ${this.currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="marketplace.goToPage(${this.currentPage - 1})">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                `;
+                
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= this.currentPage - 1 && i <= this.currentPage + 1)) {
+                        html += `
+                            <li class="page-item ${this.currentPage === i ? 'active' : ''}">
+                                <a class="page-link" href="#" onclick="marketplace.goToPage(${i})">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === this.currentPage - 2 || i === this.currentPage + 2) {
+                        html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+                    }
+                }
+                
+                // Next button
+                html += `
+                    <li class="page-item ${this.currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="marketplace.goToPage(${this.currentPage + 1})">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                `;
+                
+                container.innerHTML = html;
+            }
+            
+            goToPage(page) {
+                if (page < 1 || page > Math.ceil(this.filteredAnimals.length / this.itemsPerPage)) {
+                    return;
+                }
+                this.currentPage = page;
+                this.renderAnimals();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            toggleWatchlist(animalId) {
+                const index = this.watchlist.indexOf(animalId);
+                
+                if (index === -1) {
+                    this.watchlist.push(animalId);
+                    this.showNotification('Added to watchlist', 'success');
+                } else {
+                    this.watchlist.splice(index, 1);
+                    this.showNotification('Removed from watchlist', 'info');
+                }
+                
+                localStorage.setItem('watchlist', JSON.stringify(this.watchlist));
+                this.renderAnimals();
+            }
+            
+            viewAnimal(animalId) {
+                // Redirect to animal detail page
+                window.location.href = `animal-detail.html?id=${animalId}`;
+            }
+            
+            updateResultsCount() {
+                const count = this.filteredAnimals.length;
+                document.getElementById('resultsCount').textContent = 
+                    `${count} Animal${count !== 1 ? 's' : ''} Found`;
+            }
+            
+            applyFilters() {
+                // Update filters from UI
+                this.filters.search = document.getElementById('searchInput').value.trim();
+                this.filters.minPrice = document.getElementById('minPrice').value ? 
+                    parseInt(document.getElementById('minPrice').value) : null;
+                this.filters.maxPrice = document.getElementById('maxPrice').value ? 
+                    parseInt(document.getElementById('maxPrice').value) : null;
+                this.filters.location = document.getElementById('locationFilter').value.trim();
+                this.filters.age = document.getElementById('ageFilter').value;
+                this.filters.gender = document.getElementById('genderFilter').value;
+                this.filters.vaccinated = document.getElementById('vaccinated').checked;
+                this.filters.healthy = document.getElementById('healthy').checked;
+                
+                this.currentPage = 1;
+                this.loadAnimals();
+            }
+            
+            resetFilters() {
+                // Reset all filters
+                this.filters = {
+                    category: 'all',
+                    search: '',
+                    minPrice: null,
+                    maxPrice: null,
+                    location: '',
+                    age: '',
+                    gender: '',
+                    vaccinated: false,
+                    healthy: false,
+                    sortBy: 'newest'
+                };
+                
+                // Reset UI
+                document.getElementById('searchInput').value = '';
+                document.getElementById('minPrice').value = '';
+                document.getElementById('maxPrice').value = '';
+                document.getElementById('locationFilter').value = '';
+                document.getElementById('ageFilter').value = '';
+                document.getElementById('genderFilter').value = '';
+                document.getElementById('vaccinated').checked = false;
+                document.getElementById('healthy').checked = false;
+                
+                // Reset category buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.category === 'all');
+                });
+                
+                this.currentPage = 1;
+                this.loadAnimals();
+            }
+            
+            setCategory(category) {
+                this.filters.category = category;
+                this.currentPage = 1;
+                
+                // Update UI
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.category === category);
+                });
+                
+                this.loadAnimals();
+            }
+            
+            setSort(sortBy) {
+                this.filters.sortBy = sortBy;
+                this.loadAnimals();
+            }
+            
+            showNotification(message, type = 'info') {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+                alert.style.zIndex = '9999';
+                alert.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 3000);
+            }
+            
+            setupEventListeners() {
+                // Category buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.setCategory(btn.dataset.category);
+                    });
+                });
+                
+                // Sort dropdown
+                document.querySelectorAll('[data-sort]').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.setSort(e.target.dataset.sort);
+                    });
+                });
+                
+                // Items per page
+                document.getElementById('itemsPerPage').addEventListener('change', (e) => {
+                    this.itemsPerPage = parseInt(e.target.value);
+                    this.currentPage = 1;
+                    this.loadAnimals();
+                });
+                
+                // Search input
+                document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') {
+                        this.applyFilters();
+                    }
+                });
+            }
+        }
+        
+        // Initialize marketplace
+        const marketplace = new Marketplace();
+    </script>
+</body>
+</html>

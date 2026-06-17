@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Marketplace | Find Your Perfect Companion</title>
+    <meta name="description" content="Adopt or sell pets in a trusted animal marketplace. Connect with verified sellers and find your perfect pet companion.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --card-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --hover-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Professional Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 60px 50px;
+            margin: 100px 0 50px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #ffeaa7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Stats Cards */
+        .stats-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        /* Animal Cards - Professional Design */
+        .animal-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            border: none;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+        }
+        
+        .animal-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .animal-image-container {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .animal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .animal-card:hover .animal-image {
+            transform: scale(1.1);
+        }
+        
+        .price-badge {
+            background: var(--warning-gradient);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(250, 112, 154, 0.3);
+        }
+        
+        .watchlist-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 3;
+        }
+        
+        .watchlist-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        
+        .watchlist-btn.active {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .animal-details {
+            padding: 25px;
+        }
+        
+        /* Quick Action Buttons */
+        .quick-action-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+        
+        .quick-action-btn:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow);
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-paw me-2"></i>
+                AnimalMarket
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="marketplace.html">
+                            <i class="fas fa-store me-1"></i> Marketplace
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sell.html">
+                            <i class="fas fa-plus-circle me-1"></i> Sell
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-heart me-1"></i> Watchlist
+                            <span class="notification-badge" id="watchlistCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <div class="dropdown me-3">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" 
+                           data-bs-toggle="dropdown">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="notification-badge" id="cartCount">0</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 300px;">
+                            <h6 class="mb-3">Shopping Cart</h6>
+                            <div id="cartItems">
+                                <!-- Cart items will be loaded here -->
+                                <p class="text-muted small">Your cart is empty</p>
+                            </div>
+                            <div class="d-grid mt-3">
+                                <a href="cart.html" class="btn btn-primary">View Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" 
+                           data-bs-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=User&background=667eea&color=fff" 
+                                 alt="User" class="rounded-circle me-2" width="35" height="35">
+                            <span class="d-none d-md-inline">Account</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="my-listings.html"><i class="fas fa-list me-2"></i>My Listings</a></li>
+                            <li><a class="dropdown-item" href="watchlist.html"><i class="fas fa-heart me-2"></i>Watchlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container">
+        <div class="hero-section">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="hero-title">Find Your Perfect<br>Furry Companion</h1>
+                    <p class="text-white mb-4">
+                        Connect with trusted breeders and animal lovers. Browse thousands of healthy, 
+                        happy pets looking for their forever homes.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="marketplace.html" class="btn btn-light btn-lg px-4">
+                            <i class="fas fa-search me-2"></i> Browse Animals
+                        </a>
+                        <a href="sell.html" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-plus me-2"></i> Sell Animal
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=600&q=80" 
+                             alt="Happy Pets" class="img-fluid rounded-circle" 
+                             style="box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <a href="sell.html" class="text-decoration-none">
+                    <div class="quick-action-btn">
+                        <i class="fas fa-plus-circle fa-2x text-primary mb-3"></i>
+                        <h6>Sell Animal</h6>
+                        <p class="text-muted small mb-0">List your pet for adoption</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="marketplace.html" class="text-decoration-none">
+                    <div class="quick-action-btn">
+                        <i class="fas fa-search fa-2x text-success mb-3"></i>
+                        <h6>Find Pets</h6>
+                        <p class="text-muted small mb-0">Browse available animals</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="watchlist.html" class="text-decoration-none">
+                    <div class="quick-action-btn">
+                        <i class="fas fa-heart fa-2x text-danger mb-3"></i>
+                        <h6>Watchlist</h6>
+                        <p class="text-muted small mb-0">Save favorite pets</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="profile.html" class="text-decoration-none">
+                    <div class="quick-action-btn">
+                        <i class="fas fa-user fa-2x text-info mb-3"></i>
+                        <h6>My Profile</h6>
+                        <p class="text-muted small mb-0">Manage your account</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Animals -->
+    <section class="container mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white">Featured Animals</h2>
+            <a href="marketplace.html" class="btn btn-outline-light">View All <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+        
+        <div class="row g-4" id="featuredAnimals">
+            <!-- Animals will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <i class="fas fa-paw fa-2x text-primary mb-3"></i>
+                    <h3 class="display-6 fw-bold" id="totalAnimals">0</h3>
+                    <p class="text-muted mb-0">Total Animals</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <i class="fas fa-home fa-2x text-success mb-3"></i>
+                    <h3 class="display-6 fw-bold" id="availableAnimals">0</h3>
+                    <p class="text-muted mb-0">Available Now</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <i class="fas fa-heart fa-2x text-danger mb-3"></i>
+                    <h3 class="display-6 fw-bold" id="adoptedAnimals">0</h3>
+                    <p class="text-muted mb-0">Successfully Adopted</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <i class="fas fa-users fa-2x text-info mb-3"></i>
+                    <h3 class="display-6 fw-bold" id="sellersCount">0</h3>
+                    <p class="text-muted mb-0">Trusted Sellers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3"><i class="fas fa-paw me-2"></i>AnimalMarket</h5>
+                    <p class="text-muted">
+                        Connecting loving homes with animals in need. 
+                        We're committed to ethical pet adoption and sales.
+                    </p>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted">Home</a></li>
+                        <li><a href="marketplace.html" class="text-muted">Marketplace</a></li>
+                        <li><a href="sell.html" class="text-muted">Sell Animal</a></li>
+                        <li><a href="watchlist.html" class="text-muted">Watchlist</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h6>Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted">Dogs</a></li>
+                        <li><a href="#" class="text-muted">Cats</a></li>
+                        <li><a href="#" class="text-muted">Birds</a></li>
+                        <li><a href="#" class="text-muted">Small Pets</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h6>Contact Us</h6>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2">
+                            <i class="fas fa-phone me-2"></i>+91 98765 43210
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-envelope me-2"></i>support@animalmarket.com
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt me-2"></i>Mumbai, India
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="text-center">
+                <p class="text-muted mb-0">
+                    &copy; 2024 AnimalMarket. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Script -->
+    <script>
+        class AnimalMarketplace {
+            constructor() {
+                this.animals = JSON.parse(localStorage.getItem('animals')) || [];
+                this.watchlist = JSON.parse(localStorage.getItem('watchlist')) || [];
+                this.cart = JSON.parse(localStorage.getItem('cart')) || [];
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+            }
+
+            async initialize() {
+                // Try to load fresh data from MongoDB API
+                try {
+                    const res = await fetch('/api/animals');
+                    const data = await res.json();
+                    if (data.success && Array.isArray(data.data)) {
+                        this.animals = data.data;
+                        localStorage.setItem('animals', JSON.stringify(this.animals));
+                    }
+                } catch (err) {
+                    console.warn('⚠️ API unavailable, using localStorage:', err.message);
+                    this.animals = JSON.parse(localStorage.getItem('animals')) || [];
+                }
+
+                this.loadFeaturedAnimals();
+                this.updateStats();
+                this.updateCartCount();
+                this.updateWatchlistCount();
+                this.setupEventListeners();
+            }
+
+            loadFeaturedAnimals() {
+                const container = document.getElementById('featuredAnimals');
+                if (!container) return;
+
+                // Get available animals (not sold)
+                const availableAnimals = this.animals.filter(animal => !animal.sold);
+                
+                // Take first 4 animals or less
+                const featured = availableAnimals.slice(0, 4);
+                
+                if (featured.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-paw fa-3x text-white-50 mb-3"></i>
+                            <h4 class="text-white mb-3">No animals available</h4>
+                            <p class="text-white-50">Be the first to list an animal!</p>
+                            <a href="sell.html" class="btn btn-light">Sell an Animal</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                featured.forEach(animal => {
+                    const isInWatchlist = this.watchlist.includes(animal.id);
+                    
+                    html += `
+                        <div class="col-lg-3 col-md-6">
+                            <div class="animal-card">
+                                <div class="animal-image-container">
+                                    <img src="${animal.image}" class="animal-image" alt="${animal.name}">
+                                    <button class="watchlist-btn ${isInWatchlist ? 'active' : ''}" 
+                                            onclick="marketplace.toggleWatchlist('${animal.id}')">
+                                        <i class="fas fa-heart"></i>
+                                    </button>
+                                    <div class="position-absolute top-0 end-0 m-3">
+                                        <span class="price-badge">₹${animal.price.toLocaleString()}</span>
+                                    </div>
+                                </div>
+                                <div class="animal-details">
+                                    <span class="badge bg-primary mb-2">${animal.category}</span>
+                                    <h5 class="mb-2">${animal.name}</h5>
+                                    <p class="text-muted small mb-3">${animal.description.substring(0, 80)}...</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-muted small">
+                                            <i class="fas fa-map-marker-alt me-1"></i>${animal.location}
+                                        </span>
+                                        <a href="animal-detail.html?id=${animal.id}" class="btn btn-sm btn-primary">
+                                            View Details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+            }
+
+            toggleWatchlist(animalId) {
+                const index = this.watchlist.indexOf(animalId);
+                
+                if (index === -1) {
+                    this.watchlist.push(animalId);
+                    this.showNotification('Added to watchlist', 'success');
+                } else {
+                    this.watchlist.splice(index, 1);
+                    this.showNotification('Removed from watchlist', 'info');
+                }
+                
+                localStorage.setItem('watchlist', JSON.stringify(this.watchlist));
+                this.updateWatchlistCount();
+                this.loadFeaturedAnimals();
+            }
+
+            updateStats() {
+                const totalAnimals = this.animals.length;
+                const availableAnimals = this.animals.filter(a => !a.sold).length;
+                const adoptedAnimals = this.animals.filter(a => a.sold).length;
+                const sellersCount = new Set(this.animals.map(a => a.sellerId)).size;
+
+                document.getElementById('totalAnimals').textContent = totalAnimals;
+                document.getElementById('availableAnimals').textContent = availableAnimals;
+                document.getElementById('adoptedAnimals').textContent = adoptedAnimals;
+                document.getElementById('sellersCount').textContent = sellersCount;
+            }
+
+            updateCartCount() {
+                const count = this.cart.length;
+                document.getElementById('cartCount').textContent = count;
+                document.getElementById('cartCount').style.display = count > 0 ? 'flex' : 'none';
+            }
+
+            updateWatchlistCount() {
+                const count = this.watchlist.length;
+                document.getElementById('watchlistCount').textContent = count;
+                document.getElementById('watchlistCount').style.display = count > 0 ? 'flex' : 'none';
+            }
+
+            showNotification(message, type = 'info') {
+                // Create toast notification
+                const toast = document.createElement('div');
+                toast.className = `alert alert-${type} position-fixed top-0 end-0 m-3`;
+                toast.style.zIndex = '9999';
+                toast.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+                `;
+                
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    if (toast.parentElement) {
+                        toast.remove();
+                    }
+                }, 3000);
+            }
+
+            setupEventListeners() {
+                // Add any global event listeners here
+            }
+        }
+
+        // Initialize marketplace
+        const marketplace = new AnimalMarketplace();
+        document.addEventListener('DOMContentLoaded', () => marketplace.initialize());
+    </script>
+</body>
+</html>

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Animal Marketplace</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+        
+        .profile-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .profile-main {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .avatar-upload {
+            position: relative;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        
+        .avatar-upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .avatar-upload-btn:hover {
+            background: #5a6fd6;
+            transform: scale(1.1);
+        }
+        
+        .nav-pills .nav-link {
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pills .nav-link.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        
+        .nav-pills .nav-link:hover:not(.active) {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .stats-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-save {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .listing-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .listing-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+        
+        .listing-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .status-available {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+        
+        .status-sold {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+        }
+        
+        .status-completed {
+            background: rgba(33, 150, 243, 0.1);
+            color: #2196F3;
+        }
+        
+        .status-cancelled {
+            background: rgba(158, 158, 158, 0.1);
+            color: #9e9e9e;
+        }
+        
+        .tab-pane {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .order-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-items {
+            margin-bottom: 15px;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn-cancel {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cancel:hover {
+            background: #ff2e43;
+            transform: translateY(-2px);
+        }
+        
+        .btn-view {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-view:hover {
+            background: #5a6fd6;
+            transform: translateY(-2px);
+        }
+        
+        .order-total {
+            text-align: right;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            background: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-paw me-2"></i>AnimalMarket
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="marketplace.html">Marketplace</a>
+                <a class="nav-link" href="sell.html">Sell</a>
+                <a class="nav-link active" href="profile.html">Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <div class="container profile-container">
+        <div class="row g-4">
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="profile-sidebar">
+                    <div class="text-center">
+                        <div class="avatar-upload">
+                            <img id="profileAvatar" src="https://ui-avatars.com/api/?name=User&background=667eea&color=fff" 
+                                 alt="Profile" class="profile-avatar">
+                            <div class="avatar-upload-btn" onclick="document.getElementById('avatarInput').click()">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <input type="file" id="avatarInput" class="d-none" accept="image/*">
+                        </div>
+                        <h4 id="userName">Guest User</h4>
+                        <p class="text-muted" id="userLocation">Not specified</p>
+                        <span class="badge bg-primary mb-3">Member</span>
+                    </div>
+                    
+                    <ul class="nav nav-pills flex-column mt-4">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#profile">
+                                <i class="fas fa-user me-2"></i> Profile
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#listings">
+                                <i class="fas fa-list me-2"></i> My Listings
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#orders">
+                                <i class="fas fa-shopping-bag me-2"></i> Orders
+                                <span class="badge bg-danger ms-2" id="ordersBadge">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#watchlist">
+                                <i class="fas fa-heart me-2"></i> Watchlist
+                                <span class="badge bg-danger ms-2" id="watchlistBadge">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#settings">
+                                <i class="fas fa-cog me-2"></i> Settings
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <div class="stats-card">
+                            <i class="fas fa-paw text-primary"></i>
+                            <div class="stats-number" id="animalsListed">0</div>
+                            <p class="text-muted mb-0">Listings</p>
+                        </div>
+                        <div class="stats-card">
+                            <i class="fas fa-shopping-bag text-success"></i>
+                            <div class="stats-number" id="totalOrders">0</div>
+                            <p class="text-muted mb-0">Orders</p>
+                        </div>
+                        <div class="stats-card">
+                            <i class="fas fa-star text-warning"></i>
+                            <div class="stats-number" id="userRating">0.0</div>
+                            <p class="text-muted mb-0">Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="profile-main">
+                    <div class="tab-content">
+                        <!-- Profile Tab -->
+                        <div class="tab-pane fade show active" id="profile">
+                            <h4 class="mb-4"><i class="fas fa-user-edit me-2"></i>Edit Profile</h4>
+                            
+                            <form id="profileForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="fullName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="dob">
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">City</label>
+                                        <input type="text" class="form-control" id="city">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">State</label>
+                                        <input type="text" class="form-control" id="state">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Complete Address</label>
+                                    <textarea class="form-control" id="address" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">About Me</label>
+                                    <textarea class="form-control" id="bio" rows="4" 
+                                              placeholder="Tell us about yourself and your experience with animals"></textarea>
+                                </div>
+                                
+                                <div class="d-flex gap-3">
+                                    <button type="submit" class="btn btn-save">
+                                        <i class="fas fa-save me-2"></i> Save Changes
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">
+                                        <i class="fas fa-redo me-2"></i> Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- My Listings Tab -->
+                        <div class="tab-pane fade" id="listings">
+                            <h4 class="mb-4"><i class="fas fa-list me-2"></i>My Listings</h4>
+                            <div id="listingsContainer">
+                                <!-- Listings will be loaded here -->
+                                <div class="text-center py-5">
+                                    <i class="fas fa-list fa-3x text-muted mb-3"></i>
+                                    <h5>No listings yet</h5>
+                                    <p class="text-muted">Start by listing your first animal for adoption</p>
+                                    <a href="sell.html" class="btn btn-primary">List Animal</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Orders Tab -->
+                        <div class="tab-pane fade" id="orders">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h4><i class="fas fa-shopping-bag me-2"></i>My Orders</h4>
+                                <span class="text-muted" id="ordersCount">0 orders</span>
+                            </div>
+                            
+                            <!-- Order Filters -->
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" onclick="profileManager.filterOrders('all')">
+                                    All Orders
+                                </button>
+                                <button class="filter-btn" onclick="profileManager.filterOrders('pending')">
+                                    Pending
+                                </button>
+                                <button class="filter-btn" onclick="profileManager.filterOrders('completed')">
+                                    Completed
+                                </button>
+                                <button class="filter-btn" onclick="profileManager.filterOrders('cancelled')">
+                                    Cancelled
+                                </button>
+                            </div>
+                            
+                            <div id="ordersContainer">
+                                <!-- Orders will be loaded here -->
+                                <div class="text-center py-5">
+                                    <i class="fas fa-shopping-bag fa-3x text-muted mb-3"></i>
+                                    <h5>No orders yet</h5>
+                                    <p class="text-muted">Your purchase history will appear here</p>
+                                    <a href="marketplace.html" class="btn btn-primary">Browse Animals</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Watchlist Tab -->
+                        <div class="tab-pane fade" id="watchlist">
+                            <h4 class="mb-4"><i class="fas fa-heart me-2"></i>My Watchlist</h4>
+                            <div id="watchlistContainer">
+                                <!-- Watchlist items will be loaded here -->
+                                <div class="text-center py-5">
+                                    <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+                                    <h5>Watchlist is empty</h5>
+                                    <p class="text-muted">Add animals to your watchlist to save them for later</p>
+                                    <a href="marketplace.html" class="btn btn-primary">Browse Animals</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Settings Tab -->
+                        <div class="tab-pane fade" id="settings">
+                            <h4 class="mb-4"><i class="fas fa-cog me-2"></i>Account Settings</h4>
+                            
+                            <div class="mb-4">
+                                <h6>Notification Preferences</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                    <label class="form-check-label" for="emailNotifications">
+                                        Email notifications
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="smsNotifications">
+                                    <label class="form-check-label" for="smsNotifications">
+                                        SMS notifications
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="priceAlerts" checked>
+                                    <label class="form-check-label" for="priceAlerts">
+                                        Price drop alerts
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6>Privacy Settings</h6>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="profilePublic" checked>
+                                    <label class="form-check-label" for="profilePublic">
+                                        Make profile public
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="showContact" checked>
+                                    <label class="form-check-label" for="showContact">
+                                        Show contact information
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6>Change Password</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Current Password</label>
+                                        <input type="password" class="form-control" id="currentPassword">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">New Password</label>
+                                        <input type="password" class="form-control" id="newPassword">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary" onclick="updatePassword()">
+                                    Update Password
+                                </button>
+                            </div>
+                            
+                            <div class="alert alert-warning">
+                                <h6><i class="fas fa-exclamation-triangle me-2"></i>Danger Zone</h6>
+                                <p class="mb-2">Once you delete your account, there is no going back.</p>
+                                <button type="button" class="btn btn-outline-danger" onclick="deleteAccount()">
+                                    <i class="fas fa-trash me-2"></i> Delete Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Order Modal -->
+    <div class="modal fade" id="cancelOrderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cancel Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to cancel this order?</p>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Cancellation charges may apply based on seller's policy.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason for cancellation</label>
+                        <select class="form-select" id="cancellationReason">
+                            <option value="change_of_mind">Changed my mind</option>
+                            <option value="found_cheaper">Found cheaper elsewhere</option>
+                            <option value="delivery_issues">Delivery issues</option>
+                            <option value="animal_not_as_expected">Animal not as expected</option>
+                            <option value="other">Other reason</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" id="otherReasonContainer" style="display: none;">
+                        <label class="form-label">Please specify</label>
+                        <textarea class="form-control" id="otherReason" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, Keep Order</button>
+                    <button type="button" class="btn btn-danger" onclick="profileManager.confirmCancelOrder()">
+                        Yes, Cancel Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        class ProfileManager {
+            constructor() {
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || this.createGuestUser();
+                this.animals = JSON.parse(localStorage.getItem('animals')) || [];
+                this.orders = JSON.parse(localStorage.getItem('orders')) || [];
+                this.watchlist = JSON.parse(localStorage.getItem('watchlist')) || [];
+                this.currentOrderToCancel = null;
+                this.currentFilter = 'all';
+                this.initialize();
+            }
+            
+            createGuestUser() {
+                return {
+                    id: 'guest_' + Date.now(),
+                    name: 'Guest User',
+                    email: 'guest@example.com',
+                    phone: '',
+                    location: '',
+                    bio: '',
+                    avatar: 'https://ui-avatars.com/api/?name=Guest+User&background=667eea&color=fff',
+                    joinDate: new Date().toISOString().split('T')[0],
+                    rating: 0
+                };
+            }
+            
+            initialize() {
+                this.loadProfileData();
+                this.setupEventListeners();
+                this.loadListings();
+                this.loadWatchlist();
+                this.loadOrders();
+                this.updateStats();
+            }
+            
+            loadProfileData() {
+                // Update avatar
+                document.getElementById('profileAvatar').src = this.currentUser.avatar || 
+                    'https://ui-avatars.com/api/?name=' + encodeURIComponent(this.currentUser.name) + '&background=667eea&color=fff';
+                
+                // Update user info
+                document.getElementById('userName').textContent = this.currentUser.name;
+                document.getElementById('userLocation').textContent = this.currentUser.location || 'Not specified';
+                
+                // Update form fields
+                document.getElementById('fullName').value = this.currentUser.name || '';
+                document.getElementById('email').value = this.currentUser.email || '';
+                document.getElementById('phone').value = this.currentUser.phone || '';
+                document.getElementById('dob').value = this.currentUser.dob || '';
+                document.getElementById('city').value = this.currentUser.city || '';
+                document.getElementById('state').value = this.currentUser.state || '';
+                document.getElementById('address').value = this.currentUser.address || '';
+                document.getElementById('bio').value = this.currentUser.bio || '';
+                
+                // Update avatar upload
+                document.getElementById('avatarInput').addEventListener('change', (e) => {
+                    this.handleAvatarUpload(e);
+                });
+            }
+            
+            handleAvatarUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('Image size should be less than 2MB');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.currentUser.avatar = e.target.result;
+                    document.getElementById('profileAvatar').src = e.target.result;
+                    this.saveUserData();
+                    this.showNotification('Profile picture updated successfully', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            loadListings() {
+                const container = document.getElementById('listingsContainer');
+                if (!container) return;
+                
+                // Get user's listings
+                const userListings = this.animals.filter(animal => 
+                    animal.sellerId === this.currentUser.id
+                );
+                
+                if (userListings.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-list fa-3x text-muted mb-3"></i>
+                            <h5>No listings yet</h5>
+                            <p class="text-muted">Start by listing your first animal for adoption</p>
+                            <a href="sell.html" class="btn btn-primary">List Animal</a>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                userListings.forEach(listing => {
+                    const statusClass = listing.sold ? 'status-sold' : 'status-available';
+                    const statusText = listing.sold ? 'Sold' : 'Available';
+                    
+                    html += `
+                        <div class="listing-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <img src="${listing.image}" alt="${listing.name}" 
+                                         class="img-fluid rounded" style="height: 100px; object-fit: cover;">
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="mb-1">${listing.name}</h6>
+                                    <p class="text-muted small mb-2">${listing.breed} • ${listing.age}</p>
+                                    <span class="listing-status ${statusClass}">${statusText}</span>
+                                </div>
+                                <div class="col-md-3 text-end">
+                                    <h5 class="text-primary mb-2">₹${listing.price.toLocaleString()}</h5>
+                                    <button class="btn btn-sm btn-outline-primary" 
+                                            onclick="profileManager.editListing('${listing.id}')">
+                                        <i class="fas fa-edit me-1"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            loadOrders() {
+                const container = document.getElementById('ordersContainer');
+                if (!container) return;
+                
+                // Filter orders by status
+                let filteredOrders = this.orders;
+                if (this.currentFilter !== 'all') {
+                    filteredOrders = this.orders.filter(order => 
+                        order.status.toLowerCase() === this.currentFilter
+                    );
+                }
+                
+                // Sort orders by date (newest first)
+                filteredOrders.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                // Update count
+                const totalOrders = this.orders.length;
+                document.getElementById('ordersCount').textContent = `${filteredOrders.length} orders`;
+                document.getElementById('ordersBadge').textContent = totalOrders;
+                document.getElementById('totalOrders').textContent = totalOrders;
+                
+                if (filteredOrders.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-shopping-bag fa-3x text-muted mb-3"></i>
+                            <h5>No orders found</h5>
+                            <p class="text-muted">${this.currentFilter === 'all' ? 'Your purchase history will appear here' : 'No ' + this.currentFilter + ' orders'}</p>
+                            ${this.currentFilter === 'all' ? '<a href="marketplace.html" class="btn btn-primary">Browse Animals</a>' : ''}
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                filteredOrders.forEach(order => {
+                    const statusClass = `status-${order.status.toLowerCase()}`;
+                    const canCancel = order.status === 'pending' || order.status === 'processing';
+                    
+                    html += `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div>
+                                    <h6 class="mb-1">Order #${order.orderId}</h6>
+                                    <p class="text-muted small mb-0">
+                                        <i class="fas fa-calendar me-1"></i> ${order.date}
+                                    </p>
+                                </div>
+                                <div class="text-end">
+                                    <span class="listing-status ${statusClass}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</span>
+                                    <p class="text-muted small mb-0 mt-1">
+                                        ${order.payment?.method ? order.payment.method.charAt(0).toUpperCase() + order.payment.method.slice(1) : 'Online Payment'}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="order-items">
+                                ${order.items.map(item => `
+                                    <div class="order-item">
+                                        <img src="${item.image}" alt="${item.name}" class="order-item-image">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">${item.name}</h6>
+                                            <p class="text-muted small mb-2">${item.breed} • ${item.age}</p>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Quantity: ${item.quantity || 1}</span>
+                                                <span class="text-primary fw-bold">₹${(item.price * (item.quantity || 1)).toLocaleString()}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="order-total">
+                                <h5>Total: ₹${order.total.toLocaleString()}</h5>
+                            </div>
+                            
+                            <div class="order-actions">
+                                ${canCancel ? `
+                                    <button class="btn btn-cancel" onclick="profileManager.showCancelModal('${order.orderId}')">
+                                        <i class="fas fa-times me-1"></i> Cancel Order
+                                    </button>
+                                ` : ''}
+                                <button class="btn btn-view" onclick="profileManager.viewOrderDetails('${order.orderId}')">
+                                    <i class="fas fa-eye me-1"></i> View Details
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            filterOrders(filter) {
+                this.currentFilter = filter;
+                
+                // Update filter buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+                
+                this.loadOrders();
+            }
+            
+            showCancelModal(orderId) {
+                this.currentOrderToCancel = orderId;
+                
+                // Setup reason selection listener
+                document.getElementById('cancellationReason').addEventListener('change', (e) => {
+                    const otherReasonContainer = document.getElementById('otherReasonContainer');
+                    otherReasonContainer.style.display = e.target.value === 'other' ? 'block' : 'none';
+                });
+                
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('cancelOrderModal'));
+                modal.show();
+            }
+            
+            confirmCancelOrder() {
+                if (!this.currentOrderToCancel) return;
+                
+                const reason = document.getElementById('cancellationReason').value;
+                const otherReason = document.getElementById('otherReason').value;
+                const cancellationReason = reason === 'other' ? otherReason : reason;
+                
+                // Find the order
+                const orderIndex = this.orders.findIndex(order => order.orderId === this.currentOrderToCancel);
+                if (orderIndex === -1) return;
+                
+                // Update order status
+                this.orders[orderIndex].status = 'cancelled';
+                this.orders[orderIndex].cancelledDate = new Date().toISOString().split('T')[0];
+                this.orders[orderIndex].cancellationReason = cancellationReason;
+                
+                // Make animals available again
+                this.orders[orderIndex].items.forEach(item => {
+                    const animalIndex = this.animals.findIndex(a => a.id === item.id);
+                    if (animalIndex > -1) {
+                        this.animals[animalIndex].sold = false;
+                        delete this.animals[animalIndex].soldDate;
+                        delete this.animals[animalIndex].buyer;
+                    }
+                });
+                
+                // Save changes
+                localStorage.setItem('orders', JSON.stringify(this.orders));
+                localStorage.setItem('animals', JSON.stringify(this.animals));
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('cancelOrderModal'));
+                modal.hide();
+                
+                // Reset form
+                document.getElementById('cancellationReason').value = 'change_of_mind';
+                document.getElementById('otherReasonContainer').style.display = 'none';
+                document.getElementById('otherReason').value = '';
+                
+                // Reload orders and listings
+                this.loadOrders();
+                this.loadListings();
+                this.updateStats();
+                
+                // Show notification
+                this.showNotification('Order cancelled successfully', 'success');
+                
+                // Reset current order
+                this.currentOrderToCancel = null;
+            }
+            
+            viewOrderDetails(orderId) {
+                const order = this.orders.find(o => o.orderId === orderId);
+                if (!order) {
+                    this.showNotification('Order not found', 'error');
+                    return;
+                }
+                
+                let details = `Order ID: ${order.orderId}\n`;
+                details += `Date: ${order.date}\n`;
+                details += `Status: ${order.status}\n`;
+                details += `Total: ₹${order.total.toLocaleString()}\n\n`;
+                details += `Items:\n`;
+                order.items.forEach(item => {
+                    details += `- ${item.name} (₹${item.price.toLocaleString()})\n`;
+                });
+                
+                if (order.shipping) {
+                    details += `\nShipping Address:\n`;
+                    details += `${order.shipping.name}\n`;
+                    details += `${order.shipping.address}\n`;
+                    details += `${order.shipping.city}, ${order.shipping.state} - ${order.shipping.pincode}\n`;
+                    details += `Phone: ${order.shipping.phone}\n`;
+                    details += `Email: ${order.shipping.email}\n`;
+                }
+                
+                if (order.payment) {
+                    details += `\nPayment Method: ${order.payment.method}\n`;
+                }
+                
+                alert(details);
+            }
+            
+            loadWatchlist() {
+                const container = document.getElementById('watchlistContainer');
+                if (!container) return;
+                
+                const watchlistAnimals = this.animals.filter(animal => 
+                    this.watchlist.includes(animal.id) && !animal.sold
+                );
+                
+                document.getElementById('watchlistBadge').textContent = watchlistAnimals.length;
+                
+                if (watchlistAnimals.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+                            <h5>Watchlist is empty</h5>
+                            <p class="text-muted">Add animals to your watchlist to save them for later</p>
+                            <a href="marketplace.html" class="btn btn-primary">Browse Animals</a>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                watchlistAnimals.forEach(animal => {
+                    html += `
+                        <div class="listing-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <img src="${animal.image}" alt="${animal.name}" 
+                                         class="img-fluid rounded" style="height: 100px; object-fit: cover;">
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="mb-1">${animal.name}</h6>
+                                    <p class="text-muted small mb-2">${animal.breed} • ${animal.location}</p>
+                                    <span class="badge bg-primary">${animal.category}</span>
+                                </div>
+                                <div class="col-md-3 text-end">
+                                    <h5 class="text-primary mb-2">₹${animal.price.toLocaleString()}</h5>
+                                    <button class="btn btn-sm btn-danger" 
+                                            onclick="profileManager.removeFromWatchlist('${animal.id}')">
+                                        <i class="fas fa-trash me-1"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            updateStats() {
+                // Listings count
+                const listingsCount = this.animals.filter(a => a.sellerId === this.currentUser.id).length;
+                document.getElementById('animalsListed').textContent = listingsCount;
+                
+                // Orders count
+                const ordersCount = this.orders.length;
+                document.getElementById('totalOrders').textContent = ordersCount;
+                
+                // Calculate average rating
+                const userListings = this.animals.filter(a => a.sellerId === this.currentUser.id);
+                const ratings = userListings.map(l => l.rating || 0);
+                const averageRating = ratings.length > 0 ? 
+                    (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : '0.0';
+                document.getElementById('userRating').textContent = averageRating;
+            }
+            
+            saveProfile() {
+                this.currentUser.name = document.getElementById('fullName').value;
+                this.currentUser.email = document.getElementById('email').value;
+                this.currentUser.phone = document.getElementById('phone').value;
+                this.currentUser.dob = document.getElementById('dob').value;
+                this.currentUser.city = document.getElementById('city').value;
+                this.currentUser.state = document.getElementById('state').value;
+                this.currentUser.address = document.getElementById('address').value;
+                this.currentUser.bio = document.getElementById('bio').value;
+                this.currentUser.location = this.currentUser.city ? 
+                    `${this.currentUser.city}, ${this.currentUser.state}` : '';
+                
+                this.saveUserData();
+                this.loadProfileData();
+                this.showNotification('Profile updated successfully', 'success');
+            }
+            
+            saveUserData() {
+                localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+                this.updateStats();
+            }
+            
+            removeFromWatchlist(animalId) {
+                const index = this.watchlist.indexOf(animalId);
+                if (index > -1) {
+                    this.watchlist.splice(index, 1);
+                    localStorage.setItem('watchlist', JSON.stringify(this.watchlist));
+                    this.loadWatchlist();
+                    this.updateStats();
+                    this.showNotification('Removed from watchlist', 'info');
+                }
+            }
+            
+            editListing(animalId) {
+                // Redirect to edit page or show modal
+                alert('Edit functionality will be implemented soon!');
+            }
+            
+            updatePassword() {
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                
+                if (!currentPassword || !newPassword) {
+                    this.showNotification('Please fill both password fields', 'warning');
+                    return;
+                }
+                
+                if (newPassword.length < 6) {
+                    this.showNotification('New password must be at least 6 characters', 'warning');
+                    return;
+                }
+                
+                // In a real app, you would verify current password with backend
+                this.showNotification('Password updated successfully', 'success');
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+            }
+            
+            deleteAccount() {
+                if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                    localStorage.removeItem('currentUser');
+                    this.showNotification('Account deleted successfully', 'info');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                }
+            }
+            
+            showNotification(message, type = 'info') {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+                alert.style.zIndex = '9999';
+                alert.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 3000);
+            }
+            
+            setupEventListeners() {
+                // Profile form submission
+                document.getElementById('profileForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveProfile();
+                });
+                
+                // Tab switching
+                document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const target = tab.getAttribute('data-bs-target');
+                        setTimeout(() => {
+                            if (target === '#listings') this.loadListings();
+                            if (target === '#orders') this.loadOrders();
+                            if (target === '#watchlist') this.loadWatchlist();
+                        }, 300);
+                    });
+                });
+            }
+        }
+        
+        // Initialize profile manager
+        const profileManager = new ProfileManager();
+        
+        // Reset form function
+        function resetForm() {
+            if (confirm('Reset all changes?')) {
+                profileManager.loadProfileData();
+            }
+        }
+    </script>
+</body>
+</html>

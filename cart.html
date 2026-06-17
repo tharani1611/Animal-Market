@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Animal Marketplace</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+        }
+        
+        .cart-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+        }
+        
+        .cart-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .cart-summary {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .cart-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 5px;
+        }
+        
+        .btn-checkout {
+            background: var(--success-gradient);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .price-breakdown {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-paw me-2"></i>AnimalMarket
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="marketplace.html">Marketplace</a>
+                <a class="nav-link" href="sell.html">Sell</a>
+                <a class="nav-link" href="profile.html">Profile</a>
+                <a class="nav-link active" href="cart.html">
+                    <i class="fas fa-shopping-cart me-1"></i> Cart
+                    <span class="badge bg-primary ms-1" id="cartBadge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Content -->
+    <div class="container cart-container">
+        <h2 class="mb-4">Shopping Cart</h2>
+        
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+                <div id="cartItemsContainer">
+                    <!-- Cart items will be loaded here -->
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart fa-4x text-muted mb-4"></i>
+                        <h3 class="mb-3">Your cart is empty</h3>
+                        <p class="text-muted mb-4">Add some animals to your cart and they'll appear here</p>
+                        <a href="marketplace.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-search me-2"></i> Browse Animals
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h5 class="mb-4">Order Summary</h5>
+                    
+                    <div class="price-breakdown">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Delivery Charges</span>
+                            <span id="deliveryCharges">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Tax (18%)</span>
+                            <span id="taxAmount">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <strong>Total Amount</strong>
+                            <strong id="totalAmount">₹0</strong>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-checkout mt-4" onclick="checkout()" id="checkoutBtn" disabled>
+                        <i class="fas fa-lock me-2"></i> Proceed to Checkout
+                    </button>
+                    
+                    <div class="mt-4">
+                        <h6>Delivery Options</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="deliveryOption" id="pickup" checked>
+                            <label class="form-check-label" for="pickup">
+                                Pickup from Seller (Free)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="deliveryOption" id="homeDelivery">
+                            <label class="form-check-label" for="homeDelivery">
+                                Home Delivery (₹500 per animal)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        All animals come with 7-day health guarantee
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        class CartPage {
+            constructor() {
+                this.cart = JSON.parse(localStorage.getItem('cart')) || [];
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+                this.initialize();
+            }
+            
+            initialize() {
+                this.loadCartItems();
+                this.updateCartSummary();
+                this.setupEventListeners();
+                this.updateCartBadge();
+            }
+            
+            loadCartItems() {
+                const container = document.getElementById('cartItemsContainer');
+                
+                if (this.cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-cart fa-4x text-muted mb-4"></i>
+                            <h3 class="mb-3">Your cart is empty</h3>
+                            <p class="text-muted mb-4">Add some animals to your cart and they'll appear here</p>
+                            <a href="marketplace.html" class="btn btn-primary btn-lg">
+                                <i class="fas fa-search me-2"></i> Browse Animals
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                this.cart.forEach(item => {
+                    html += `
+                        <div class="cart-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <img src="${item.image}" alt="${item.name}" class="cart-image">
+                                </div>
+                                <div class="col-md-5">
+                                    <h6 class="mb-1">${item.name}</h6>
+                                    <p class="text-muted small mb-2">${item.breed} • ${item.age}</p>
+                                    <span class="badge bg-primary">${item.category}</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="quantity-control">
+                                            <button class="quantity-btn" onclick="cartPage.updateQuantity('${item.cartId}', ${item.quantity - 1})">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <input type="text" class="quantity-input" value="${item.quantity}" 
+                                                   onchange="cartPage.updateQuantity('${item.cartId}', this.value)">
+                                            <button class="quantity-btn" onclick="cartPage.updateQuantity('${item.cartId}', ${item.quantity + 1})">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                        <h5 class="text-primary mb-0">₹${(item.price * item.quantity).toLocaleString()}</h5>
+                                        <button class="btn btn-sm btn-outline-danger" 
+                                                onclick="cartPage.removeItem('${item.cartId}')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            updateQuantity(cartId, quantity) {
+                quantity = parseInt(quantity);
+                if (quantity < 1) {
+                    this.removeItem(cartId);
+                    return;
+                }
+                
+                const item = this.cart.find(item => item.cartId === cartId);
+                if (item) {
+                    item.quantity = quantity;
+                    this.saveCart();
+                    this.loadCartItems();
+                    this.updateCartSummary();
+                }
+            }
+            
+            removeItem(cartId) {
+                const index = this.cart.findIndex(item => item.cartId === cartId);
+                if (index > -1) {
+                    const itemName = this.cart[index].name;
+                    this.cart.splice(index, 1);
+                    this.saveCart();
+                    this.loadCartItems();
+                    this.updateCartSummary();
+                    this.showNotification(`${itemName} removed from cart`, 'info');
+                }
+            }
+            
+            updateCartSummary() {
+                // Calculate subtotal
+                const subtotal = this.cart.reduce((total, item) => {
+                    return total + (item.price * item.quantity);
+                }, 0);
+                
+                // Calculate delivery charges
+                const deliveryOption = document.querySelector('input[name="deliveryOption"]:checked').value;
+                const deliveryCharges = deliveryOption === 'homeDelivery' ? this.cart.length * 500 : 0;
+                
+                // Calculate tax
+                const taxRate = 0.18;
+                const taxAmount = subtotal * taxRate;
+                
+                // Calculate total
+                const total = subtotal + deliveryCharges + taxAmount;
+                
+                // Update UI
+                document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString()}`;
+                document.getElementById('deliveryCharges').textContent = `₹${deliveryCharges.toLocaleString()}`;
+                document.getElementById('taxAmount').textContent = `₹${taxAmount.toLocaleString()}`;
+                document.getElementById('totalAmount').textContent = `₹${total.toLocaleString()}`;
+                
+                // Enable/disable checkout button
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                checkoutBtn.disabled = this.cart.length === 0;
+            }
+            
+            checkout() {
+                if (this.cart.length === 0) {
+                    this.showNotification('Your cart is empty', 'warning');
+                    return;
+                }
+                
+                if (!this.currentUser) {
+                    this.showNotification('Please login to checkout', 'warning');
+                    setTimeout(() => {
+                        window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+                    }, 1500);
+                    return;
+                }
+                
+                // Redirect to checkout page
+                window.location.href = 'checkout.html';
+            }
+            
+            saveCart() {
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+                this.updateCartBadge();
+            }
+            
+            updateCartBadge() {
+                const count = this.cart.reduce((total, item) => total + item.quantity, 0);
+                const badge = document.getElementById('cartBadge');
+                if (badge) {
+                    badge.textContent = count;
+                    badge.style.display = count > 0 ? 'inline' : 'none';
+                }
+            }
+            
+            showNotification(message, type = 'info') {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+                alert.style.zIndex = '9999';
+                alert.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 3000);
+            }
+            
+            setupEventListeners() {
+                // Delivery option change
+                document.querySelectorAll('input[name="deliveryOption"]').forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        this.updateCartSummary();
+                    });
+                });
+                
+                // Quantity input change
+                document.addEventListener('change', (e) => {
+                    if (e.target.classList.contains('quantity-input')) {
+                        const cartId = e.target.closest('.cart-item').dataset.cartId;
+                        this.updateQuantity(cartId, e.target.value);
+                    }
+                });
+            }
+        }
+        
+        // Initialize cart page
+        const cartPage = new CartPage();
+        
+        // Global functions
+        function checkout() {
+            cartPage.checkout();
+        }
+    </script>
+</body>
+</html>

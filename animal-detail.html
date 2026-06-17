@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Details | Animal Marketplace</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+        }
+        
+        .animal-detail-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+        }
+        
+        .animal-detail-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .animal-main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .image-thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .image-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .image-thumb.active {
+            border-color: #667eea;
+        }
+        
+        .price-tag {
+            background: var(--success-gradient);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .seller-info-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .seller-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-buy {
+            background: var(--success-gradient);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+        
+        .btn-buy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 233, 123, 0.3);
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .spec-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .spec-label {
+            font-weight: 500;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .spec-value {
+            font-weight: 600;
+            color: #333;
+            margin-top: 5px;
+        }
+        
+        .related-animals {
+            margin-top: 50px;
+        }
+        
+        .related-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .related-image {
+            height: 150px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        
+        .breadcrumb-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .btn-checkout {
+            background: var(--success-gradient);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-paw me-2"></i>AnimalMarket
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="marketplace.html">Marketplace</a>
+                <a class="nav-link" href="sell.html">Sell</a>
+                <a class="nav-link" href="profile.html">Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Animal Detail Content -->
+    <div class="container animal-detail-container">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="marketplace.html">Marketplace</a></li>
+                <li class="breadcrumb-item active" id="breadcrumbCategory">Animal Details</li>
+            </ol>
+        </nav>
+        
+        <div class="row g-4">
+            <!-- Left Column: Images & Basic Info -->
+            <div class="col-lg-8">
+                <div class="animal-detail-card p-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div id="mainImageContainer">
+                                <!-- Main image will be loaded here -->
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="image-thumbnails" id="thumbnailContainer">
+                                <!-- Thumbnails will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="badge bg-primary mb-2" id="animalCategory">Category</span>
+                                    <h2 class="mb-2" id="animalName">Loading...</h2>
+                                    <p class="text-muted mb-3" id="animalBreedAge">Breed • Age</p>
+                                </div>
+                                <div class="price-tag" id="animalPrice">₹0</div>
+                            </div>
+                            
+                            <div class="specs-grid">
+                                <div class="spec-item">
+                                    <div class="spec-label">Gender</div>
+                                    <div class="spec-value" id="animalGender">-</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Age</div>
+                                    <div class="spec-value" id="animalAge">-</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Color</div>
+                                    <div class="spec-value" id="animalColor">-</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Location</div>
+                                    <div class="spec-value" id="animalLocation">-</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Vaccination</div>
+                                    <div class="spec-value" id="animalVaccination">-</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Health</div>
+                                    <div class="spec-value" id="animalHealth">-</div>
+                                </div>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button class="btn btn-buy" onclick="buyAnimal()" id="buyButton">
+                                    <i class="fas fa-shopping-cart me-2"></i> Buy Now
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="addToWatchlist()" id="watchlistButton">
+                                    <i class="fas fa-heart me-2"></i> Save
+                                </button>
+                            </div>
+                            
+                            <div class="seller-info-card">
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=Seller&background=667eea&color=fff" 
+                                         alt="Seller" class="seller-avatar" id="sellerAvatar">
+                                    <div class="ms-3">
+                                        <h6 class="mb-1" id="sellerName">Seller Name</h6>
+                                        <div class="d-flex align-items-center mb-1">
+                                            <i class="fas fa-star text-warning me-1"></i>
+                                            <span id="sellerRating">0.0</span>
+                                            <span class="text-muted ms-2">(<span id="sellerReviews">0</span> reviews)</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="contactSeller()">
+                                            <i class="fas fa-phone me-1"></i> Contact Seller
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Description Section -->
+                    <div class="mt-4 pt-4 border-top">
+                        <h4>Description</h4>
+                        <p id="animalDescription" class="mt-3">Loading description...</p>
+                    </div>
+                    
+                    <!-- Additional Details -->
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Delivery Options</h5>
+                            <ul class="list-unstyled" id="deliveryOptions">
+                                <li><i class="fas fa-check text-success me-2"></i> Pickup Available</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Additional Information</h5>
+                            <ul class="list-unstyled" id="additionalInfo">
+                                <li><i class="fas fa-calendar me-2"></i> Listed: <span id="listingDate">-</span></li>
+                                <li><i class="fas fa-eye me-2"></i> Views: <span id="animalViews">0</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Related Animals -->
+            <div class="col-lg-4">
+                <h4 class="mb-4">Related Animals</h4>
+                <div id="relatedAnimals">
+                    <!-- Related animals will be loaded here -->
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="animal-detail-card p-4 mt-4">
+                    <h5>Quick Stats</h5>
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Price Value</span>
+                            <span class="text-success fw-bold" id="priceValue">Good</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Animal Health</span>
+                            <span class="text-success fw-bold" id="healthScore">Excellent</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Seller Rating</span>
+                            <span class="text-warning fw-bold" id="sellerScore">4.5/5</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Popularity</span>
+                            <span class="text-primary fw-bold" id="popularity">High</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Safety Tips -->
+                <div class="animal-detail-card p-4 mt-4">
+                    <h5><i class="fas fa-shield-alt text-primary me-2"></i>Safety Tips</h5>
+                    <ul class="mt-3 small">
+                        <li class="mb-2">Always meet in a public place</li>
+                        <li class="mb-2">Verify animal's health certificates</li>
+                        <li class="mb-2">Never send money in advance</li>
+                        <li>Get a written receipt for your purchase</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complete Your Purchase</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Order Summary</h6>
+                            <div id="orderSummary">
+                                <!-- Order summary will be loaded here -->
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <strong>Total Amount:</strong>
+                                <strong id="totalAmount">₹0</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Shipping Details</h6>
+                            <form id="shippingForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="shippingName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="shippingPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="shippingEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Delivery Address *</label>
+                                    <textarea class="form-control" id="shippingAddress" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Delivery Method</label>
+                                    <select class="form-select" id="deliveryMethod">
+                                        <option value="pickup">Pickup from Seller</option>
+                                        <option value="home">Home Delivery (Extra ₹500)</option>
+                                    </select>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-checkout" onclick="processPayment()">
+                        <i class="fas fa-lock me-2"></i> Pay Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        class AnimalDetail {
+            constructor() {
+                this.animalId = this.getAnimalIdFromUrl();
+                this.animal = null;
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+                this.watchlist = JSON.parse(localStorage.getItem('watchlist')) || [];
+                this.cart = JSON.parse(localStorage.getItem('cart')) || [];
+                this.animals = JSON.parse(localStorage.getItem('animals')) || [];
+                this.initialize();
+            }
+            
+            getAnimalIdFromUrl() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('id');
+            }
+            
+            initialize() {
+                if (!this.animalId) {
+                    this.showError('Animal ID not found in URL');
+                    return;
+                }
+                
+                this.loadAnimalDetails();
+                this.setupEventListeners();
+            }
+            
+            loadAnimalDetails() {
+                // Find the animal in localStorage
+                this.animal = this.animals.find(a => a.id === this.animalId);
+                
+                if (!this.animal) {
+                    this.showError('Animal not found');
+                    return;
+                }
+                
+                // Update page title
+                document.title = `${this.animal.name} | Animal Marketplace`;
+                
+                // Update breadcrumb
+                document.getElementById('breadcrumbCategory').textContent = this.animal.category;
+                
+                // Update main content
+                document.getElementById('animalName').textContent = this.animal.name;
+                document.getElementById('animalCategory').textContent = this.animal.category;
+                document.getElementById('animalBreedAge').textContent = `${this.animal.breed} • ${this.animal.age}`;
+                document.getElementById('animalPrice').textContent = `₹${this.animal.price.toLocaleString()}`;
+                document.getElementById('animalGender').textContent = this.animal.gender || 'Not specified';
+                document.getElementById('animalAge').textContent = this.animal.age;
+                document.getElementById('animalColor').textContent = this.animal.color || 'Not specified';
+                document.getElementById('animalLocation').textContent = this.animal.location;
+                document.getElementById('animalVaccination').textContent = this.animal.vaccinationStatus || 'Not specified';
+                document.getElementById('animalHealth').textContent = this.animal.healthStatus || 'Not specified';
+                document.getElementById('animalDescription').textContent = this.animal.description;
+                document.getElementById('listingDate').textContent = this.animal.date;
+                document.getElementById('animalViews').textContent = this.animal.views || 0;
+                
+                // Update seller info
+                document.getElementById('sellerName').textContent = this.animal.seller || 'Unknown Seller';
+                document.getElementById('sellerRating').textContent = this.animal.rating || '4.5';
+                document.getElementById('sellerReviews').textContent = this.animal.reviews || '0';
+                
+                // Generate seller avatar
+                const sellerAvatar = document.getElementById('sellerAvatar');
+                sellerAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(this.animal.seller || 'Seller')}&background=667eea&color=fff`;
+                
+                // Update delivery options
+                const deliveryOptions = document.getElementById('deliveryOptions');
+                if (this.animal.deliveryOptions) {
+                    deliveryOptions.innerHTML = '';
+                    if (this.animal.deliveryOptions.pickupAvailable) {
+                        deliveryOptions.innerHTML += '<li><i class="fas fa-check text-success me-2"></i> Pickup Available</li>';
+                    }
+                    if (this.animal.deliveryOptions.homeDelivery) {
+                        deliveryOptions.innerHTML += '<li><i class="fas fa-check text-success me-2"></i> Home Delivery Available</li>';
+                    }
+                }
+                
+                // Load images
+                this.loadImages();
+                
+                // Load related animals
+                this.loadRelatedAnimals();
+                
+                // Update stats
+                this.updateStats();
+                
+                // Update button states
+                this.updateButtonStates();
+                
+                // Increment view count
+                this.incrementViewCount();
+            }
+            
+            loadImages() {
+                const mainImageContainer = document.getElementById('mainImageContainer');
+                const thumbnailContainer = document.getElementById('thumbnailContainer');
+                
+                // Main image
+                mainImageContainer.innerHTML = `
+                    <img src="${this.animal.image}" alt="${this.animal.name}" class="animal-main-image">
+                `;
+                
+                // If animal has multiple images, load thumbnails
+                // For now, we'll just use the main image as thumbnail
+                thumbnailContainer.innerHTML = `
+                    <img src="${this.animal.image}" alt="Thumbnail" class="image-thumb active" onclick="animalDetail.changeMainImage('${this.animal.image}')">
+                `;
+                
+                // You can add more thumbnails here if animal has multiple images
+            }
+            
+            changeMainImage(imageUrl) {
+                const mainImage = document.querySelector('.animal-main-image');
+                mainImage.src = imageUrl;
+                
+                // Update active thumbnail
+                document.querySelectorAll('.image-thumb').forEach(thumb => {
+                    thumb.classList.remove('active');
+                    if (thumb.src.includes(imageUrl)) {
+                        thumb.classList.add('active');
+                    }
+                });
+            }
+            
+            loadRelatedAnimals() {
+                const container = document.getElementById('relatedAnimals');
+                
+                // Get animals from same category (excluding current animal and sold animals)
+                const related = this.animals.filter(a => 
+                    a.id !== this.animalId && 
+                    !a.sold && 
+                    a.category === this.animal.category
+                ).slice(0, 3);
+                
+                if (related.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-4">
+                            <p class="text-muted">No related animals found</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                related.forEach(animal => {
+                    html += `
+                        <div class="related-card mb-3">
+                            <a href="animal-detail.html?id=${animal.id}" class="text-decoration-none text-dark">
+                                <img src="${animal.image}" alt="${animal.name}" class="related-image">
+                                <div class="p-3">
+                                    <h6 class="mb-1">${animal.name}</h6>
+                                    <p class="text-muted small mb-2">${animal.breed} • ${animal.age}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-primary fw-bold">₹${animal.price.toLocaleString()}</span>
+                                        <span class="badge bg-primary">${animal.category}</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            }
+            
+            updateStats() {
+                // Calculate price value
+                const avgPrice = 5000; // This should be calculated from all animals
+                const priceValue = this.animal.price <= avgPrice ? 'Good Value' : 'Premium';
+                document.getElementById('priceValue').textContent = priceValue;
+                document.getElementById('priceValue').className = 
+                    this.animal.price <= avgPrice ? 'text-success fw-bold' : 'text-warning fw-bold';
+                
+                // Health score
+                const healthScore = this.animal.healthStatus === 'Excellent' ? 'Excellent' : 
+                                  this.animal.healthStatus === 'Good' ? 'Good' : 'Fair';
+                document.getElementById('healthScore').textContent = healthScore;
+                
+                // Seller score
+                document.getElementById('sellerScore').textContent = `${this.animal.rating || 4.5}/5`;
+                
+                // Popularity based on views
+                const popularity = (this.animal.views || 0) > 100 ? 'High' : 
+                                 (this.animal.views || 0) > 50 ? 'Medium' : 'Low';
+                document.getElementById('popularity').textContent = popularity;
+            }
+            
+            updateButtonStates() {
+                const watchlistButton = document.getElementById('watchlistButton');
+                const buyButton = document.getElementById('buyButton');
+                
+                // Check if in watchlist
+                if (this.watchlist.includes(this.animalId)) {
+                    watchlistButton.innerHTML = '<i class="fas fa-heart me-2"></i> Saved';
+                    watchlistButton.className = 'btn btn-danger';
+                } else {
+                    watchlistButton.innerHTML = '<i class="fas fa-heart me-2"></i> Save';
+                    watchlistButton.className = 'btn btn-outline-primary';
+                }
+                
+                // Check if already sold
+                if (this.animal.sold) {
+                    buyButton.innerHTML = '<i class="fas fa-times me-2"></i> Already Sold';
+                    buyButton.className = 'btn btn-secondary';
+                    buyButton.disabled = true;
+                }
+                
+                // Check if already in cart
+                if (this.cart.some(item => item.id === this.animalId)) {
+                    buyButton.innerHTML = '<i class="fas fa-check me-2"></i> In Cart';
+                    buyButton.className = 'btn btn-success';
+                }
+            }
+            
+            incrementViewCount() {
+                // Find and update view count
+                const animalIndex = this.animals.findIndex(a => a.id === this.animalId);
+                if (animalIndex > -1) {
+                    this.animals[animalIndex].views = (this.animals[animalIndex].views || 0) + 1;
+                    localStorage.setItem('animals', JSON.stringify(this.animals));
+                    this.animal.views = this.animals[animalIndex].views;
+                }
+            }
+            
+            buyAnimal() {
+                if (this.animal.sold) {
+                    this.showNotification('This animal has already been sold', 'warning');
+                    return;
+                }
+                
+                // Check if user is logged in
+                if (!this.currentUser) {
+                    this.showNotification('Please login to continue', 'warning');
+                    setTimeout(() => {
+                        window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+                    }, 1500);
+                    return;
+                }
+                
+                // Check if already in cart
+                if (this.cart.some(item => item.id === this.animalId)) {
+                    this.showNotification('Already in cart', 'info');
+                    return;
+                }
+                
+                // Add to cart
+                this.cart.push({
+                    ...this.animal,
+                    cartId: 'cart_' + Date.now(),
+                    addedDate: new Date().toISOString(),
+                    quantity: 1
+                });
+                
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+                this.updateButtonStates();
+                
+                // Show checkout modal
+                this.showCheckoutModal();
+            }
+            
+            showCheckoutModal() {
+                // Update order summary
+                const orderSummary = document.getElementById('orderSummary');
+                const totalAmount = document.getElementById('totalAmount');
+                
+                let summaryHTML = '';
+                summaryHTML += `
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="${this.animal.image}" alt="${this.animal.name}" 
+                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                        <div class="ms-3">
+                            <h6 class="mb-0">${this.animal.name}</h6>
+                            <small class="text-muted">${this.animal.breed}</small>
+                            <div class="mt-1">
+                                <strong>₹${this.animal.price.toLocaleString()}</strong>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                orderSummary.innerHTML = summaryHTML;
+                totalAmount.textContent = `₹${this.animal.price.toLocaleString()}`;
+                
+                // Auto-fill shipping form with user data
+                if (this.currentUser) {
+                    document.getElementById('shippingName').value = this.currentUser.name || '';
+                    document.getElementById('shippingPhone').value = this.currentUser.phone || '';
+                    document.getElementById('shippingEmail').value = this.currentUser.email || '';
+                    document.getElementById('shippingAddress').value = this.currentUser.address || '';
+                }
+                
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+                modal.show();
+            }
+            
+            processPayment() {
+                const shippingForm = document.getElementById('shippingForm');
+                if (!shippingForm.checkValidity()) {
+                    shippingForm.reportValidity();
+                    return;
+                }
+                
+                // Get shipping details
+                const shippingDetails = {
+                    name: document.getElementById('shippingName').value,
+                    phone: document.getElementById('shippingPhone').value,
+                    email: document.getElementById('shippingEmail').value,
+                    address: document.getElementById('shippingAddress').value,
+                    deliveryMethod: document.getElementById('deliveryMethod').value
+                };
+                
+                // Mark animal as sold
+                const animalIndex = this.animals.findIndex(a => a.id === this.animalId);
+                if (animalIndex > -1) {
+                    this.animals[animalIndex].sold = true;
+                    this.animals[animalIndex].soldDate = new Date().toISOString().split('T')[0];
+                    this.animals[animalIndex].buyer = this.currentUser?.name || 'Guest';
+                    localStorage.setItem('animals', JSON.stringify(this.animals));
+                }
+                
+                // Create order
+                const order = {
+                    orderId: 'ORD_' + Date.now(),
+                    date: new Date().toISOString().split('T')[0],
+                    items: [{
+                        ...this.animal,
+                        quantity: 1
+                    }],
+                    total: this.animal.price,
+                    shipping: shippingDetails,
+                    status: 'completed',
+                    paymentMethod: 'Online Payment'
+                };
+                
+                // Save order
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                orders.unshift(order);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                
+                // Remove from cart
+                const cartIndex = this.cart.findIndex(item => item.id === this.animalId);
+                if (cartIndex > -1) {
+                    this.cart.splice(cartIndex, 1);
+                    localStorage.setItem('cart', JSON.stringify(this.cart));
+                }
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal'));
+                modal.hide();
+                
+                // Show success message
+                this.showNotification('Payment successful! Order has been placed.', 'success');
+                
+                // Update UI
+                this.animal.sold = true;
+                this.updateButtonStates();
+                
+                // Redirect to profile orders page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'profile.html#orders';
+                }, 2000);
+            }
+            
+            addToWatchlist() {
+                if (this.watchlist.includes(this.animalId)) {
+                    // Remove from watchlist
+                    const index = this.watchlist.indexOf(this.animalId);
+                    this.watchlist.splice(index, 1);
+                    this.showNotification('Removed from watchlist', 'info');
+                } else {
+                    // Add to watchlist
+                    this.watchlist.push(this.animalId);
+                    this.showNotification('Added to watchlist', 'success');
+                }
+                
+                localStorage.setItem('watchlist', JSON.stringify(this.watchlist));
+                this.updateButtonStates();
+            }
+            
+            contactSeller() {
+                if (this.animal.contact) {
+                    window.location.href = `tel:${this.animal.contact}`;
+                } else {
+                    this.showNotification('Contact information not available', 'warning');
+                }
+            }
+            
+            showError(message) {
+                const container = document.querySelector('.animal-detail-container');
+                container.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h4>Error</h4>
+                        <p>${message}</p>
+                        <a href="marketplace.html" class="btn btn-primary mt-3">Browse Animals</a>
+                    </div>
+                `;
+            }
+            
+            showNotification(message, type = 'info') {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+                alert.style.zIndex = '9999';
+                alert.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 3000);
+            }
+            
+            setupEventListeners() {
+                // Delivery method change
+                document.getElementById('deliveryMethod').addEventListener('change', (e) => {
+                    const totalAmount = document.getElementById('totalAmount');
+                    const basePrice = this.animal.price;
+                    const deliveryCharge = e.target.value === 'home' ? 500 : 0;
+                    const total = basePrice + deliveryCharge;
+                    totalAmount.textContent = `₹${total.toLocaleString()}`;
+                });
+            }
+        }
+        
+        // Initialize animal detail page
+        const animalDetail = new AnimalDetail();
+        
+        // Make functions globally available
+        function buyAnimal() {
+            animalDetail.buyAnimal();
+        }
+        
+        function addToWatchlist() {
+            animalDetail.addToWatchlist();
+        }
+        
+        function contactSeller() {
+            animalDetail.contactSeller();
+        }
+        
+        function processPayment() {
+            animalDetail.processPayment();
+        }
+    </script>
+</body>
+</html>
